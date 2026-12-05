@@ -1,0 +1,53 @@
+:root{--night:#0a0818;--star:#f4efe6;--ember:#ff6b4a;--ice:#8fd3ff;--haze:#5b3df5}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--star);font:300 1.1rem/1.6 'DM Sans',system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
+h1,h2,h3,.logo,.loader{font-family:'Syne',sans-serif;font-weight:800}
+
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.5rem 5vw;mix-blend-mode:difference}
+nav div{display:flex;gap:2rem}
+.logo{font-size:1.3rem;letter-spacing:-.02em}
+
+.hero{position:relative;min-height:100vh;padding:0 5vw;display:flex;flex-direction:column;justify-content:center;gap:1.8rem}
+h1{font-size:clamp(3.2rem,11vw,9.5rem);line-height:.95;letter-spacing:-.04em;max-width:11ch}
+.w{display:inline-block;overflow:hidden;padding-bottom:.12em}
+.w i{display:inline-block;font-style:normal}
+.hero p{max-width:30rem;opacity:.75}
+
+.btn{width:fit-content;padding:1rem 2.2rem;border-radius:99px;background:var(--ember);color:var(--night);font-weight:500;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.btn:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 14px 44px #ff6b4a66}
+
+.about{padding:25vh 5vw}
+.big{max-width:62rem;font-size:clamp(1.7rem,4.2vw,3.6rem);line-height:1.25;font-weight:500}
+
+.trips{height:100vh;display:flex;flex-direction:column;justify-content:center;gap:2.5rem;overflow:hidden}
+.trips h2{padding:0 5vw;font-size:clamp(2.2rem,5vw,4.2rem);letter-spacing:-.03em}
+.track{display:flex;gap:2.5rem;padding:0 5vw;width:max-content}
+
+/* each destination is a spacecraft window */
+.card{position:relative;overflow:hidden;width:min(72vw,340px);height:min(60vh,520px);padding:2rem;border-radius:999px 999px 28px 28px;display:flex;flex-direction:column;justify-content:flex-end;gap:.4rem;
+  background:linear-gradient(#ffffff0f,#ffffff05);border:2px solid #f4efe633;box-shadow:inset 0 0 60px #00000088;
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.card>*{position:relative}
+.card::before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;top:18%;left:50%;translate:-50% 0;
+  background:radial-gradient(circle at 32% 30%,var(--p1),var(--p2) 62%,#0000 70%);box-shadow:0 0 90px var(--p2);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover::before{transform:translateY(-18px) scale(1.12)}
+.card h3{font-size:2.2rem;letter-spacing:-.02em}
+.card p{opacity:.7;font-size:1rem;line-height:1.4}
+
+.end{min-height:90vh;padding:0 5vw;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2.2rem}
+.end h2{font-size:clamp(2.6rem,8vw,7rem);line-height:1;letter-spacing:-.04em;max-width:14ch}
+.end small{opacity:.45}
+
+.loader{position:fixed;inset:0;z-index:100;background:var(--night);display:flex;align-items:flex-end;justify-content:space-between;padding:5vw;font-size:clamp(4rem,16vw,13rem);line-height:.9}
+.loader span:last-child{font-size:1rem;font-family:'DM Sans',sans-serif;font-weight:300}
+
+.cur{position:fixed;top:0;left:0;z-index:99;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid #fff;border-radius:50%;pointer-events:none;mix-blend-mode:difference;transition:width .3s,height .3s,margin .3s,background .3s}
+.cur.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:#fff}
+@media (hover:none){.cur{display:none}}
+@media (hover:hover){body,a{cursor:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perigee: private flights to orbit</title>
+<meta name="description" content="Small-group flights to orbit and the Moon. Eight seats, one window each.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+<div class="loader"><span id="count">0</span><span>Perigee</span></div>
+<div class="cur"></div>
+<canvas id="bg"></canvas>
+
+<nav>
+  <a href="#top" class="logo">Perigee</a>
+  <div><a href="#trips">Windows</a><a href="#reserve">Reserve</a></div>
+</nav>
+
+<header class="hero">
+  <h1>
+    <span class="w"><i>Leave</i></span> <span class="w"><i>the</i></span>
+    <span class="w"><i>ground</i></span> <span class="w"><i>behind.</i></span>
+  </h1>
+  <p>Perigee flies small groups to orbit and the Moon. Four days, eight seats, one window each.</p>
+  <a class="btn" href="#reserve">Reserve a seat</a>
+</header>
+
+<section class="about">
+  <p class="big">Every seat has its own window. Every window shows the same thing: a thin blue line, all of human history inside it, and nothing between you and the dark.</p>
+</section>
+
+<section class="trips" id="trips">
+  <h2>Pick your window</h2>
+  <div class="track">
+    <article class="card" style="--p1:#8fd3ff;--p2:#5b3df5"><h3>Low orbit</h3><p>408 km up. Sixteen sunrises a day.</p></article>
+    <article class="card" style="--p1:#f4efe6;--p2:#7d7a8c"><h3>The Moon</h3><p>A slow loop around the far side.</p></article>
+    <article class="card" style="--p1:#ffb38a;--p2:#c0381f"><h3>Mars transit</h3><p>Seven months out. Seats open for 2029.</p></article>
+    <article class="card" style="--p1:#ffe2a8;--p2:#d98a3d"><h3>Saturn flyby</h3><p>Ring-plane pass. Departure 2031.</p></article>
+  </div>
+</section>
+
+<footer class="end" id="reserve">
+  <h2>Eight seats a flight. Two left for spring.</h2>
+  <a class="btn" href="mailto:hello@example.com">Reserve a seat</a>
+  <small>© 2026 Perigee. A demo project.</small>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
